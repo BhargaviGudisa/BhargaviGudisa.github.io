@@ -728,6 +728,8 @@ html.js .hero-ctas,html.js .hero-meta{will-change:opacity,transform}
 #btt.show{opacity:1;pointer-events:all}
 #btt:hover{opacity:.8}
 #projects{scroll-margin-top:64px}.labs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:42px 30px}.labs img{width:100%;border:1px solid var(--bd);border-radius:10px;display:block;aspect-ratio:1.65;object-fit:cover;object-position:top;transition:transform .2s}.labs a:hover img{transform:translateY(-3px)}.labs h3{font-size:1.52rem;letter-spacing:-.04em;margin:17px 0 6px}.labs p{color:var(--t2);line-height:1.6;margin-bottom:12px}.labs .proj-link{margin-right:18px}.labs small{display:block;color:var(--t2);margin-bottom:14px}.labs article{min-width:0}@media(max-width:720px){.labs{grid-template-columns:1fr}}
+.labs{align-items:start}.lab-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.lab-actions .proj-link{margin:0}.lab-actions .proj-toggle{margin:0;padding:7px 11px;font-size:.8rem;display:inline-flex;align-items:center;gap:7px;min-height:36px}.lab.open .proj-toggle{border-color:var(--ac);color:var(--ac)}.lab.open .pt-ico{transform:rotate(45deg)}.lab .cs{padding:18px 0;display:block}.lab .cs-block{margin:14px 0}.lab .cs-p{font-size:.95rem}.lab .cs pre{overflow:auto}.lab .proj-panel{min-width:0}.lab h4{font-size:1.1rem}.lab-actions .proj-link{font-size:.82rem}@media(max-width:430px){.lab-actions{gap:9px}.lab-actions .proj-toggle{padding:6px 8px}.lab-actions .proj-link{font-size:.76rem}}
+@media(max-width:720px){body:has(.lab.open) #btt{display:none}}
 </style>
 
 <script>
@@ -859,162 +861,97 @@ document.documentElement.classList.add('js');
 
 <section id="projects" class="sec"><div class="c">
 <div class="sec-hd"><div class="sec-label">Selected work</div><h2 class="sec-title">Engineering projects</h2>
-<p>Try five browser demos with sample data, or <a class="proj-link" href="#case-studies">read the case studies ↓</a></p></div>
-<div class="labs"><article><a href="./cloudguard/"><img src="./cloudguard/preview.webp" loading="lazy" alt="CloudGuard sample report"></a><h3>CloudGuard</h3><p>Estimate monthly compute spend and identify idle instances from usage samples.</p><small>JavaScript · Node.js · SQLite</small><a class="proj-link" href="./cloudguard/">Try demo ↗</a><a class="proj-link" href="https://github.com/BhargaviGudisa/cloudguard">Source code ↗</a></article>
-<article><a href="./evalops/"><img src="./evalops/preview.webp" loading="lazy" alt="EvalOps sample report"></a><h3>EvalOps</h3><p>Compare two answer versions against reference phrases and required source IDs.</p><small>JavaScript · Node.js · SQLite</small><a class="proj-link" href="./evalops/">Try demo ↗</a><a class="proj-link" href="https://github.com/BhargaviGudisa/evalops">Source code ↗</a></article>
-<article><a href="./dataflow-monitor/"><img src="./dataflow-monitor/preview.webp" loading="lazy" alt="DataFlow Monitor sample report"></a><h3>DataFlow Monitor</h3><p>Validate sensor events, quarantine malformed readings and replay corrected batches.</p><small>JavaScript · Node.js · SQLite</small><a class="proj-link" href="./dataflow-monitor/">Try demo ↗</a><a class="proj-link" href="https://github.com/BhargaviGudisa/dataflow-monitor">Source code ↗</a></article>
-<article><a href="./permitflow/"><img src="./permitflow/preview.webp" loading="lazy" alt="PermitFlow sample report"></a><h3>PermitFlow</h3><p>Assign permit requests, enforce review steps and trace each decision in an audit log.</p><small>JavaScript · Node.js · SQLite</small><a class="proj-link" href="./permitflow/">Try demo ↗</a><a class="proj-link" href="https://github.com/BhargaviGudisa/permitflow">Source code ↗</a></article>
-<article><a href="./knowledgeops/"><img src="./knowledgeops/preview.webp" loading="lazy" alt="KnowledgeOps sample report"></a><h3>KnowledgeOps</h3><p>Route overdue documentation to owners and flag duplicate articles for review.</p><small>JavaScript · Node.js · SQLite</small><a class="proj-link" href="./knowledgeops/">Try demo ↗</a><a class="proj-link" href="https://github.com/BhargaviGudisa/knowledgeops">Source code ↗</a></article>
-<article><a href="#case-studies"><img src="./coffee.webp" alt="Coffee pipeline validation and rejection paths" loading="lazy"></a><h3>Coffee Quality Pipeline</h3><p>Trace coffee reviews from raw data to Azure SQL and inspect why records fail validation.</p><small>Python · pandas · Azure SQL</small><a class="proj-link" href="https://github.com/BhargaviGudisa/coffee-quality-pipeline">Source code ↗</a></article></div></div></section>
-<!-- ABOUT -->
-<section id="about" class="sec"><div class="c">
-  <div class="sec-hd reveal">
-    <div class="sec-label">Background</div>
-    <h2 class="sec-title">About</h2>
-  </div>
-  <div class="about-g">
-    <div class="about-t reveal">
-      <p>I’m a software engineer at <strong>Lumin Innovations</strong> with a background spanning cloud infrastructure, data governance, and AI quality systems. My work sits at the intersection of infrastructure automation and operational reliability — I design systems that are version-controlled, observable, and reproducible by default.</p>
-      <p>At Lumin I built Python and Bash ingestion pipelines containerized in Docker and provisioned GCP environments with Terraform. Before that, I designed layered GCP ingestion architectures at Florida Atlantic University and containerized QA frameworks at Wipro in India.</p>
-      <p>My philosophy: every infrastructure decision should be code, every data flow should be traceable, and every AI quality issue should have a root cause, not a workaround. I'm drawn to roles where systems reliability and data integrity are first-class concerns.</p>
-    </div>
-    <div class="reveal">
-      <div class="fact-list">
-        <div class="fact"><span class="fact-k">Role</span><span class="fact-v">Software Engineer, Lumin Innovations</span></div>
-        <div class="fact"><span class="fact-k">Education</span><span class="fact-v"><strong>M.S. CIS, FAU</strong> — GPA 3.86</span></div>
-        <div class="fact"><span class="fact-k">Focus</span><span class="fact-v">Cloud Infrastructure & AI Quality</span></div>
-        <div class="fact"><span class="fact-k">Stack</span><span class="fact-v">Python · Terraform · Docker · GCP</span></div>
-        <div class="fact"><span class="fact-k">Location</span><span class="fact-v">USA, Eastern Time</span></div>
-        <div class="fact"><span class="fact-k">Published</span><span class="fact-v">Fake news detection model — Springer</span></div>
-      </div>
-    </div>
-  </div>
-</div></section>
+<p>Try five browser demos with sample data, or <a class="proj-link" href="#case-studies">see more projects ↓</a></p></div>
+<div class="labs"><article class="lab"><a href="./cloudguard/"><img src="./cloudguard/preview.webp" loading="lazy" alt="CloudGuard sample report"></a><h3>CloudGuard</h3><p>Estimate compute costs from Google Cloud CPU samples and explore how idle hours affect spend.</p><small>Python · Google Cloud Monitoring · SQLite</small><div class="lab-actions"><a class="proj-link" href="./cloudguard/">Try demo ↗</a><button class="proj-toggle" aria-expanded="false" aria-controls="lab0"><span class="pt-label">Case study</span><span class="pt-ico" aria-hidden="true">+</span></button><a class="proj-link" href="https://github.com/BhargaviGudisa/cloudguard">Source code ↗</a></div><div class="proj-panel" id="lab0" hidden><div class="cs"><h4>Which machines warrant a closer look?</h4><div class="cs-block"><div class="cs-h">Problem</div><p class="cs-p">Low CPU alone can be misleading for short-lived workloads. CloudGuard flags instances below 5% average CPU only after 168 observed hours.</p></div><div class="cs-block"><div class="cs-h">Approach</div><p class="cs-p">The Python importer combines hourly Google Cloud Monitoring samples with supplied rates. Repeated timestamps count once. Missing prices stop the import.</p></div><div class="cs-block"><div class="cs-h">Try it</div><p class="cs-p">The sample flags two instances with $317.90 in estimated spend. Set the slider to 50% to model $158.95 in potential savings. Check memory and workload schedules before resizing.</p></div></div></div></article>
+<article class="lab"><a href="./evalops/"><img src="./evalops/preview.webp" loading="lazy" alt="EvalOps sample report"></a><h3>EvalOps</h3><p>Compare retrieval strategies, inspect source rankings and catch answer regressions.</p><small>Node.js · Information retrieval · SQLite</small><div class="lab-actions"><a class="proj-link" href="./evalops/">Try demo ↗</a><button class="proj-toggle" aria-expanded="false" aria-controls="lab1"><span class="pt-label">Case study</span><span class="pt-ico" aria-hidden="true">+</span></button><a class="proj-link" href="https://github.com/BhargaviGudisa/evalops">Source code ↗</a></div><div class="proj-panel" id="lab1" hidden><div class="cs"><h4>Did retrieval or the answer fail?</h4><div class="cs-block"><div class="cs-h">Problem</div><p class="cs-p">A response can contain the right phrase while pointing readers to the wrong source. The evaluation checks both conditions separately.</p></div><div class="cs-block"><div class="cs-h">Approach</div><p class="cs-p">The benchmark compares a keyword baseline with a ranker that gives uncommon words more weight. Each trace lists the top three passages and the expected source.</p></div><div class="cs-block"><div class="cs-h">Try it</div><p class="cs-p">Run the six synthetic questions. The baseline passes five and the candidate passes six. This small test catches regressions but cannot establish real-world accuracy.</p></div></div></div></article>
+<article class="lab"><a href="./dataflow-monitor/"><img src="./dataflow-monitor/preview.webp" loading="lazy" alt="DataFlow Monitor sample report"></a><h3>DataFlow Monitor</h3><p>Validate sensor events, quarantine malformed readings and replay corrected batches.</p><small>JavaScript · Node.js · SQLite</small><div class="lab-actions"><a class="proj-link" href="./dataflow-monitor/">Try demo ↗</a><button class="proj-toggle" aria-expanded="false" aria-controls="lab2"><span class="pt-label">Case study</span><span class="pt-ico" aria-hidden="true">+</span></button><a class="proj-link" href="https://github.com/BhargaviGudisa/dataflow-monitor">Source code ↗</a></div><div class="proj-panel" id="lab2" hidden><div class="cs"><h4>Can a corrected event be replayed?</h4><div class="cs-block"><div class="cs-h">Problem</div><p class="cs-p">A bad temperature reading should never prevent a later valid reading from entering the pipeline.</p></div><div class="cs-block"><div class="cs-h">Approach</div><p class="cs-p">The validator tracks accepted event IDs and the latest timestamp per sensor. It reports duplicates, late events and invalid readings separately.</p></div><div class="cs-block"><div class="cs-h">Try it</div><p class="cs-p">Two of five sample events pass. Edit e104 from 401 to 21 and run the batch again. Three events now pass and the other failures remain visible.</p></div></div></div></article>
+<article class="lab"><a href="./permitflow/"><img src="./permitflow/preview.webp" loading="lazy" alt="PermitFlow sample report"></a><h3>PermitFlow</h3><p>Assign permit requests, enforce review steps and trace each decision in an audit log.</p><small>JavaScript · Node.js · SQLite</small><div class="lab-actions"><a class="proj-link" href="./permitflow/">Try demo ↗</a><button class="proj-toggle" aria-expanded="false" aria-controls="lab3"><span class="pt-label">Case study</span><span class="pt-ico" aria-hidden="true">+</span></button><a class="proj-link" href="https://github.com/BhargaviGudisa/permitflow">Source code ↗</a></div><div class="proj-panel" id="lab3" hidden><div class="cs"><h4>How do reviewers prevent skipped steps?</h4><div class="cs-block"><div class="cs-h">Problem</div><p class="cs-p">A permit should reach approval only after someone reviews the application. Free-text status fields make that hard to enforce.</p></div><div class="cs-block"><div class="cs-h">Approach</div><p class="cs-p">A state machine allows a submitted request to enter review. From there the reviewer can approve or return it. Each transition records the application values and time.</p></div><div class="cs-block"><div class="cs-h">Try it</div><p class="cs-p">Move P-231 into review and approve it. Refresh to check the local history. Editing the application starts a fresh review. This demo has no user authentication.</p></div></div></div></article>
+<article class="lab"><a href="./knowledgeops/"><img src="./knowledgeops/preview.webp" loading="lazy" alt="KnowledgeOps sample report"></a><h3>KnowledgeOps</h3><p>Route overdue documentation to owners and flag duplicate articles for review.</p><small>JavaScript · Node.js · SQLite</small><div class="lab-actions"><a class="proj-link" href="./knowledgeops/">Try demo ↗</a><button class="proj-toggle" aria-expanded="false" aria-controls="lab4"><span class="pt-label">Case study</span><span class="pt-ico" aria-hidden="true">+</span></button><a class="proj-link" href="https://github.com/BhargaviGudisa/knowledgeops">Source code ↗</a></div><div class="proj-panel" id="lab4" hidden><div class="cs"><h4>Which articles need attention first?</h4><div class="cs-block"><div class="cs-h">Problem</div><p class="cs-p">Documentation goes stale on different schedules. Similar titles can also hide overlapping ownership.</p></div><div class="cs-block"><div class="cs-h">Approach</div><p class="cs-p">The queue calculates deadlines from UTC review dates and article-specific intervals. It normalizes whitespace and case to flag matching titles across owners.</p></div><div class="cs-block"><div class="cs-h">Try it</div><p class="cs-p">Mark a refund policy as reviewed. The date advances while the title warning remains. A person still needs to compare the content before merging articles.</p></div></div></div></article>
+<article class="lab"><a href="https://github.com/BhargaviGudisa/coffee-quality-pipeline"><img src="./coffee.webp" alt="Coffee pipeline validation and rejection paths" loading="lazy"></a><h3>Coffee Quality Pipeline</h3><p>Trace coffee reviews from raw data to Azure SQL and inspect why records fail validation.</p><small>Python · pandas · Azure SQL</small><div class="lab-actions"><button class="proj-toggle" aria-expanded="false" aria-controls="cs5"><span class="pt-label">Case study</span><span class="pt-ico" aria-hidden="true">+</span></button><a class="proj-link" href="https://github.com/BhargaviGudisa/coffee-quality-pipeline">Source code ↗</a></div><div class="proj-panel" id="cs5" hidden>
+          <div class="cs">
+            <div class="cs-block">
+              <div class="cs-h">Problem</div>
+              <p class="cs-p">The Coffee Quality Institute dataset is public and messy &mdash; missing scores, unparseable harvest years, absent countries of origin. The normal way to handle that is to drop bad rows during the load, which leaves a clean table and <strong>no idea what is missing from it or why</strong>. An analyst downstream cannot tell the difference between &ldquo;no data&rdquo; and &ldquo;data we quietly threw away&rdquo;.</p>
+            </div>
+            <div class="cs-block">
+              <div class="cs-h">Approach</div>
+              <ul class="cs-ul">
+                <li>Wrote the quality rules as <strong>named, individually testable predicates</strong> rather than conditions buried in a load script.</li>
+                <li>Sent every rejected row to a reject table <strong>tagged with the rule that rejected it</strong>, so exclusions are queryable instead of invisible.</li>
+                <li>Loaded clean records to Azure SQL and surfaced them in Power BI, with every loaded score traceable back to its source row.</li>
+                <li>Published the lineage and a data dictionary to GitHub so other analysts can reuse the model instead of re-deriving it.</li>
+              </ul>
+            </div>
+            <div class="cs-block">
+              <div class="cs-h">Architecture</div>
+              <div class="dgm">
+                <svg viewBox="0 0 760 290" role="img" aria-label="CQI dataset passes through Pandas quality rules; passing rows load to Azure SQL and then Power BI, failing rows go to a reject log tagged with the rule they failed">
+                  <defs><marker id="ah2" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#A1A1AA"/></marker></defs>
+                  <rect class="dgm-box" x="10" y="110" width="152" height="66" rx="5"/>
+                  <text class="dgm-t" x="28" y="139">CQI Dataset</text>
+                  <text class="dgm-s" x="28" y="159">1,300+ reviews</text>
+                  <rect class="dgm-box-ac" x="196" y="110" width="170" height="66" rx="5"/>
+                  <text class="dgm-t" x="214" y="139">Quality Rules</text>
+                  <text class="dgm-s" x="214" y="159">pandas validation</text>
+                  <rect class="dgm-box" x="436" y="30" width="150" height="66" rx="5"/>
+                  <text class="dgm-t" x="454" y="59">Azure SQL</text>
+                  <text class="dgm-s" x="454" y="79">clean load</text>
+                  <rect class="dgm-box" x="436" y="190" width="150" height="66" rx="5"/>
+                  <text class="dgm-t" x="454" y="219">Reject Log</text>
+                  <text class="dgm-s" x="454" y="239">+ failing rule</text>
+                  <rect class="dgm-box" x="620" y="30" width="130" height="66" rx="5"/>
+                  <text class="dgm-t" x="638" y="59">Power BI</text>
+                  <text class="dgm-s" x="638" y="79">dashboard</text>
+                  <line class="dgm-ln" x1="162" y1="143" x2="188" y2="143" marker-end="url(#ah2)"/>
+                  <path class="dgm-ln" d="M366 143 H400"/>
+                  <path class="dgm-ln" d="M400 143 V63 H428" marker-end="url(#ah2)"/>
+                  <path class="dgm-ln" d="M400 143 V223 H428" marker-end="url(#ah2)"/>
+                  <line class="dgm-ln" x1="586" y1="63" x2="612" y2="63" marker-end="url(#ah2)"/>
+                  <text class="dgm-lbl" x="408" y="100">PASS</text>
+                  <text class="dgm-lbl" x="408" y="198">REJECT</text>
+                </svg>
+                <div class="dgm-cap">Rejects are a branch of the pipeline, not a side effect of it</div>
+              </div>
+            </div>
+            <div class="cs-block">
+              <div class="cs-h">The rules</div>
+              <div class="art">
+                <div class="art-bar"><span class="art-dot" style="background:#FF5F57"></span><span class="art-dot" style="background:#FEBC2E"></span><span class="art-dot" style="background:#28C840"></span><span class="art-name">validate.py</span></div>
+                <pre><code>REJECT_RULES = {
+    <span class="st">"missing_cup_points"</span>: <span class="kw">lambda</span> r: pd.isna(r.total_cup_points),
+    <span class="st">"score_out_of_range"</span>: <span class="kw">lambda</span> r: <span class="kw">not</span> <span class="nu">0</span> &lt;= r.total_cup_points &lt;= <span class="nu">100</span>,
+    <span class="st">"missing_country"</span>:    <span class="kw">lambda</span> r: pd.isna(r.country_of_origin),
+    <span class="st">"bad_harvest_year"</span>:   <span class="kw">lambda</span> r: parse_year(r.harvest_year) <span class="kw">is None</span>,
+}
 
-<!-- EXPERIENCE -->
-<section id="experience" class="sec"><div class="c">
-  <div class="sec-hd reveal">
-    <div class="sec-label">Career</div>
-    <h2 class="sec-title">Experience</h2>
-  </div>
-  <div class="exp-list">
-
-    <div class="exp-item reveal">
-      <div class="exp-meta">
-        <div class="exp-date">May 2025<br>Present</div>
-        <div class="exp-co">Lumin Innovations</div>
-      </div>
-      <div class="exp-body">
-        <h3 class="exp-role">Software Engineer</h3>
-        <ul class="exp-ul">
-          <li>Built Python + Bash ingestion application packaged in <strong>Docker</strong>, GCP storage and compute provisioned with <strong>Terraform</strong> — every Linux environment runs the same version-controlled build</li>
-          <li>Set up governance with owner-per-area and Jira-tracked reviews; automated Bash audits now route <strong>200+ stale entries/month</strong> to owners, cutting staleness by <strong>45%</strong></li>
-          <li>Built Python + Bash tools analyzing <strong>5,000+ AI-generated responses</strong>, flagging quality gaps at <strong>98% accuracy</strong></li>
-          <li>Designed root-cause separation process — content gaps vs. prompt-handling failures — reducing debugging time by <strong>30%</strong></li>
-          <li>Evaluated and integrated SaaS automation platforms (Workato, Make, n8n), replacing manual handoffs with automated triggers</li>
-          <li>Reported AI accuracy and adoption monthly via Tableau; improved response precision by <strong>25%</strong></li>
-        </ul>
-      </div>
-    </div>
-
-    <div class="exp-item reveal">
-      <div class="exp-meta">
-        <div class="exp-date">Aug 2024<br>May 2025</div>
-        <div class="exp-co">Florida Atlantic University</div>
-      </div>
-      <div class="exp-body">
-        <h3 class="exp-role">Systems Analyst</h3>
-        <ul class="exp-ul">
-          <li>Designed layered GCP ingestion system using <strong>Cloud Functions + Terraform</strong> separating collection, processing, and storage</li>
-          <li>Deployed pipeline in Docker on Linux VMs; optimized Bash metadata extraction scripts to eliminate environment-specific failures</li>
-          <li>Built <strong>500+ case edge-case test dataset</strong> giving each release a repeatable, traceable test baseline</li>
-          <li>Fixed low-confidence knowledge articles — raised search success by <strong>18%</strong>, cut outdated entries by <strong>40%</strong>, saved ~15 hrs/week</li>
-          <li>Reduced policy-related escalations by <strong>22%</strong> through cross-team alignment workshops</li>
-        </ul>
-      </div>
-    </div>
-
-    <div class="exp-item reveal">
-      <div class="exp-meta">
-        <div class="exp-date">Jan 2021<br>Oct 2023</div>
-        <div class="exp-co">Wipro Limited</div>
-      </div>
-      <div class="exp-body">
-        <h3 class="exp-role">Project Engineer</h3>
-        <ul class="exp-ul">
-          <li>Containerized QA framework with <strong>Docker</strong> and extended Terraform configurations for GCP</li>
-          <li>Migrated data processing scripts to Bash on Linux servers, making them portable across environments</li>
-          <li>Reviewed chatbot replies as the human quality check, flagging inaccurate information to protect data integrity</li>
-          <li>Designed workflow logic for early AI tools; created knowledge-base checklist reducing documentation errors by <strong>15%</strong></li>
-          <li>Coordinated sprint planning in Jira and Asana across global teams; built Tableau dashboards for leadership</li>
-        </ul>
-      </div>
-    </div>
-
-  </div>
-</div></section>
-
-<!-- SKILLS -->
-<section id="skills" class="sec"><div class="c">
-  <div class="sec-hd reveal">
-    <div class="sec-label">Expertise</div>
-    <h2 class="sec-title">Skills</h2>
-  </div>
-  <div class="skill-g">
-    <div class="skill-row reveal">
-      <div class="skill-cat">Cloud &amp; Infra</div>
-      <div class="skill-items">
-        <span class="sk hi">Terraform</span><span class="sk hi">Docker</span><span class="sk hi">GCP</span>
-        <span class="sk hi">Microsoft Azure</span><span class="sk hi">Linux</span><span class="sk hi">Bash</span>
-        <span class="sk">Cloud Functions</span><span class="sk">Compute Engine</span>
-        <span class="sk">Azure Data Factory</span><span class="sk">Azure Synapse</span>
-        <span class="sk">Azure App Service</span><span class="sk">Git</span><span class="sk">GitHub</span>
-      </div>
-    </div>
-    <div class="skill-row reveal">
-      <div class="skill-cat">Languages</div>
-      <div class="skill-items">
-        <span class="sk hi">Python</span><span class="sk hi">T-SQL</span><span class="sk hi">Bash</span>
-        <span class="sk">C#</span><span class="sk">ASP.NET Core</span>
-        <span class="sk">JavaScript</span><span class="sk">Pandas</span>
-        <span class="sk">ETL Pipelines</span><span class="sk">Data Validation</span>
-      </div>
-    </div>
-    <div class="skill-row reveal">
-      <div class="skill-cat">Databases</div>
-      <div class="skill-items">
-        <span class="sk hi">Microsoft SQL Server</span><span class="sk hi">Azure SQL</span>
-        <span class="sk">Oracle PL/SQL</span><span class="sk">Entity Framework</span>
-        <span class="sk">Schema Design</span><span class="sk">Query Tuning</span>
-        <span class="sk">Power BI</span><span class="sk">Tableau</span><span class="sk">DAX</span>
-      </div>
-    </div>
-    <div class="skill-row reveal">
-      <div class="skill-cat">AI &amp; Integration</div>
-      <div class="skill-items">
-        <span class="sk hi">AI Quality Evaluation</span><span class="sk hi">Human-in-loop Review</span>
-        <span class="sk hi">Copilot Studio</span><span class="sk">Workato</span>
-        <span class="sk">Make</span><span class="sk">n8n</span><span class="sk">Power Automate</span>
-        <span class="sk">REST APIs</span><span class="sk">SharePoint Online</span>
-      </div>
-    </div>
-    <div class="skill-row reveal">
-      <div class="skill-cat">Delivery</div>
-      <div class="skill-items">
-        <span class="sk hi">SDLC</span><span class="sk hi">Agile</span>
-        <span class="sk">Jira</span><span class="sk">Asana</span>
-        <span class="sk">Code Reviews</span><span class="sk">Technical Docs</span>
-        <span class="sk">Test Planning</span><span class="sk">Knowledge Base Audits</span>
-      </div>
-    </div>
-  </div>
-</div></section>
-
+<span class="kw">def</span> <span class="fn">validate</span>(df):
+    clean, rejected = [], []
+    <span class="kw">for</span> row <span class="kw">in</span> df.itertuples():
+        failed = [name <span class="kw">for</span> name, rule <span class="kw">in</span> REJECT_RULES.items() <span class="kw">if</span> rule(row)]
+        <span class="kw">if</span> failed:
+            <span class="cm"># keep the row AND the reason &mdash; a drop you cannot query</span>
+            <span class="cm"># is indistinguishable from data that never existed</span>
+            rejected.append({**row._asdict(), <span class="st">"failed_rules"</span>: <span class="st">";"</span>.join(failed)})
+        <span class="kw">else</span>:
+            clean.append(row)
+    <span class="kw">return</span> pd.DataFrame(clean), pd.DataFrame(rejected)</code></pre>
+              </div>
+            </div>
+            <div class="cs-block">
+              <div class="cs-h">Outcome</div>
+              <div class="cs-out">
+                <div class="oc"><div class="oc-n">1,300+</div><div class="oc-l">Cupping reviews processed</div></div>
+                <div class="oc"><div class="oc-n">0</div><div class="oc-l">Silent record drops</div></div>
+              </div>
+              <p class="cs-p" style="margin-top:1rem">Every loaded score traces back to its source row, and every excluded row names the rule that excluded it. The lineage and data dictionary are published, so the model is reusable rather than one-off.</p>
+            </div>
+          </div>
+        </div></article></div></div></section>
 <!-- PROJECTS -->
 <section id="case-studies" class="sec"><div class="c">
   <div class="sec-hd reveal">
     <div class="sec-label">Professional and data projects</div>
-    <h2 class="sec-title">Case studies</h2>
+    <h2 class="sec-title">More projects</h2>
   </div>
   <div class="proj-list">
 
@@ -1302,107 +1239,6 @@ OWNERS=<span class="st">"config/area-owners.tsv"</span>
       <div class="proj-num">05/</div>
       <div class="proj-body">
         <div class="proj-top">
-          <h3 class="proj-title">Coffee Sensory Quality Data Pipeline</h3>
-          <div class="proj-client">Personal &middot; Public Dataset</div>
-        </div>
-        <p class="proj-desc">Python pipeline cleaning 1,300+ Arabica cupping reviews from the Coffee Quality Institute, applying quality rules, loading to Azure SQL. Every rejected record is logged with its failing rule &mdash; no silent drops. Data lineage published to GitHub.</p>
-        <div class="proj-tags">
-          <span class="tag">Python</span><span class="tag">Pandas</span>
-          <span class="tag">Azure SQL</span><span class="tag">Power BI</span><span class="tag">GitHub</span>
-        </div>
-        <div class="proj-links">
-          <a class="proj-link" href="https://github.com/BhargaviGudisa/coffee-quality-pipeline" target="_blank" rel="noopener">Source ↗</a>
-        </div>
-        <button class="proj-toggle" aria-expanded="false" aria-controls="cs5">
-          <span class="pt-label">Read case study</span><span class="pt-ico">+</span>
-        </button>
-        <div class="proj-panel" id="cs5" hidden>
-          <div class="cs">
-            <div class="cs-block">
-              <div class="cs-h">Problem</div>
-              <p class="cs-p">The Coffee Quality Institute dataset is public and messy &mdash; missing scores, unparseable harvest years, absent countries of origin. The normal way to handle that is to drop bad rows during the load, which leaves a clean table and <strong>no idea what is missing from it or why</strong>. An analyst downstream cannot tell the difference between &ldquo;no data&rdquo; and &ldquo;data we quietly threw away&rdquo;.</p>
-            </div>
-            <div class="cs-block">
-              <div class="cs-h">Approach</div>
-              <ul class="cs-ul">
-                <li>Wrote the quality rules as <strong>named, individually testable predicates</strong> rather than conditions buried in a load script.</li>
-                <li>Sent every rejected row to a reject table <strong>tagged with the rule that rejected it</strong>, so exclusions are queryable instead of invisible.</li>
-                <li>Loaded clean records to Azure SQL and surfaced them in Power BI, with every loaded score traceable back to its source row.</li>
-                <li>Published the lineage and a data dictionary to GitHub so other analysts can reuse the model instead of re-deriving it.</li>
-              </ul>
-            </div>
-            <div class="cs-block">
-              <div class="cs-h">Architecture</div>
-              <div class="dgm">
-                <svg viewBox="0 0 760 290" role="img" aria-label="CQI dataset passes through Pandas quality rules; passing rows load to Azure SQL and then Power BI, failing rows go to a reject log tagged with the rule they failed">
-                  <defs><marker id="ah2" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#A1A1AA"/></marker></defs>
-                  <rect class="dgm-box" x="10" y="110" width="152" height="66" rx="5"/>
-                  <text class="dgm-t" x="28" y="139">CQI Dataset</text>
-                  <text class="dgm-s" x="28" y="159">1,300+ reviews</text>
-                  <rect class="dgm-box-ac" x="196" y="110" width="170" height="66" rx="5"/>
-                  <text class="dgm-t" x="214" y="139">Quality Rules</text>
-                  <text class="dgm-s" x="214" y="159">pandas validation</text>
-                  <rect class="dgm-box" x="436" y="30" width="150" height="66" rx="5"/>
-                  <text class="dgm-t" x="454" y="59">Azure SQL</text>
-                  <text class="dgm-s" x="454" y="79">clean load</text>
-                  <rect class="dgm-box" x="436" y="190" width="150" height="66" rx="5"/>
-                  <text class="dgm-t" x="454" y="219">Reject Log</text>
-                  <text class="dgm-s" x="454" y="239">+ failing rule</text>
-                  <rect class="dgm-box" x="620" y="30" width="130" height="66" rx="5"/>
-                  <text class="dgm-t" x="638" y="59">Power BI</text>
-                  <text class="dgm-s" x="638" y="79">dashboard</text>
-                  <line class="dgm-ln" x1="162" y1="143" x2="188" y2="143" marker-end="url(#ah2)"/>
-                  <path class="dgm-ln" d="M366 143 H400"/>
-                  <path class="dgm-ln" d="M400 143 V63 H428" marker-end="url(#ah2)"/>
-                  <path class="dgm-ln" d="M400 143 V223 H428" marker-end="url(#ah2)"/>
-                  <line class="dgm-ln" x1="586" y1="63" x2="612" y2="63" marker-end="url(#ah2)"/>
-                  <text class="dgm-lbl" x="408" y="100">PASS</text>
-                  <text class="dgm-lbl" x="408" y="198">REJECT</text>
-                </svg>
-                <div class="dgm-cap">Rejects are a branch of the pipeline, not a side effect of it</div>
-              </div>
-            </div>
-            <div class="cs-block">
-              <div class="cs-h">The rules</div>
-              <div class="art">
-                <div class="art-bar"><span class="art-dot" style="background:#FF5F57"></span><span class="art-dot" style="background:#FEBC2E"></span><span class="art-dot" style="background:#28C840"></span><span class="art-name">validate.py</span></div>
-                <pre><code>REJECT_RULES = {
-    <span class="st">"missing_cup_points"</span>: <span class="kw">lambda</span> r: pd.isna(r.total_cup_points),
-    <span class="st">"score_out_of_range"</span>: <span class="kw">lambda</span> r: <span class="kw">not</span> <span class="nu">0</span> &lt;= r.total_cup_points &lt;= <span class="nu">100</span>,
-    <span class="st">"missing_country"</span>:    <span class="kw">lambda</span> r: pd.isna(r.country_of_origin),
-    <span class="st">"bad_harvest_year"</span>:   <span class="kw">lambda</span> r: parse_year(r.harvest_year) <span class="kw">is None</span>,
-}
-
-<span class="kw">def</span> <span class="fn">validate</span>(df):
-    clean, rejected = [], []
-    <span class="kw">for</span> row <span class="kw">in</span> df.itertuples():
-        failed = [name <span class="kw">for</span> name, rule <span class="kw">in</span> REJECT_RULES.items() <span class="kw">if</span> rule(row)]
-        <span class="kw">if</span> failed:
-            <span class="cm"># keep the row AND the reason &mdash; a drop you cannot query</span>
-            <span class="cm"># is indistinguishable from data that never existed</span>
-            rejected.append({**row._asdict(), <span class="st">"failed_rules"</span>: <span class="st">";"</span>.join(failed)})
-        <span class="kw">else</span>:
-            clean.append(row)
-    <span class="kw">return</span> pd.DataFrame(clean), pd.DataFrame(rejected)</code></pre>
-              </div>
-            </div>
-            <div class="cs-block">
-              <div class="cs-h">Outcome</div>
-              <div class="cs-out">
-                <div class="oc"><div class="oc-n">1,300+</div><div class="oc-l">Cupping reviews processed</div></div>
-                <div class="oc"><div class="oc-n">0</div><div class="oc-l">Silent record drops</div></div>
-              </div>
-              <p class="cs-p" style="margin-top:1rem">Every loaded score traces back to its source row, and every excluded row names the rule that excluded it. The lineage and data dictionary are published, so the model is reusable rather than one-off.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="proj-item reveal">
-      <div class="proj-num">06/</div>
-      <div class="proj-body">
-        <div class="proj-top">
           <h3 class="proj-title">Review Sentiment &amp; Competitor Radar</h3>
           <div class="proj-client">Personal &middot; Live demo</div>
         </div>
@@ -1476,7 +1312,7 @@ ASPECTS = {
     </div>
 
     <div class="proj-item reveal">
-      <div class="proj-num">07/</div>
+      <div class="proj-num">06/</div>
       <div class="proj-body">
         <div class="proj-top">
           <h3 class="proj-title">Telco Customer Churn Analysis</h3>
@@ -1518,7 +1354,7 @@ ASPECTS = {
     </div>
 
     <div class="proj-item reveal">
-      <div class="proj-num">08/</div>
+      <div class="proj-num">07/</div>
       <div class="proj-body">
         <div class="proj-top">
           <h3 class="proj-title">Sales &amp; Revenue Performance</h3>
@@ -1556,6 +1392,150 @@ ASPECTS = {
             </div>
           </div>
         </div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<!-- ABOUT -->
+<section id="about" class="sec"><div class="c">
+  <div class="sec-hd reveal">
+    <div class="sec-label">Background</div>
+    <h2 class="sec-title">About</h2>
+  </div>
+  <div class="about-g">
+    <div class="about-t reveal">
+      <p>I’m a software engineer at <strong>Lumin Innovations</strong> with a background spanning cloud infrastructure, data governance, and AI quality systems. My work sits at the intersection of infrastructure automation and operational reliability — I design systems that are version-controlled, observable, and reproducible by default.</p>
+      <p>At Lumin I built Python and Bash ingestion pipelines containerized in Docker and provisioned GCP environments with Terraform. Before that, I designed layered GCP ingestion architectures at Florida Atlantic University and containerized QA frameworks at Wipro in India.</p>
+      <p>My philosophy: every infrastructure decision should be code, every data flow should be traceable, and every AI quality issue should have a root cause, not a workaround. I'm drawn to roles where systems reliability and data integrity are first-class concerns.</p>
+    </div>
+    <div class="reveal">
+      <div class="fact-list">
+        <div class="fact"><span class="fact-k">Role</span><span class="fact-v">Software Engineer, Lumin Innovations</span></div>
+        <div class="fact"><span class="fact-k">Education</span><span class="fact-v"><strong>M.S. CIS, FAU</strong> — GPA 3.86</span></div>
+        <div class="fact"><span class="fact-k">Focus</span><span class="fact-v">Cloud Infrastructure & AI Quality</span></div>
+        <div class="fact"><span class="fact-k">Stack</span><span class="fact-v">Python · Terraform · Docker · GCP</span></div>
+        <div class="fact"><span class="fact-k">Location</span><span class="fact-v">USA, Eastern Time</span></div>
+        <div class="fact"><span class="fact-k">Published</span><span class="fact-v">Fake news detection model — Springer</span></div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<!-- EXPERIENCE -->
+<section id="experience" class="sec"><div class="c">
+  <div class="sec-hd reveal">
+    <div class="sec-label">Career</div>
+    <h2 class="sec-title">Experience</h2>
+  </div>
+  <div class="exp-list">
+
+    <div class="exp-item reveal">
+      <div class="exp-meta">
+        <div class="exp-date">May 2025<br>Present</div>
+        <div class="exp-co">Lumin Innovations</div>
+      </div>
+      <div class="exp-body">
+        <h3 class="exp-role">Software Engineer</h3>
+        <ul class="exp-ul">
+          <li>Built Python + Bash ingestion application packaged in <strong>Docker</strong>, GCP storage and compute provisioned with <strong>Terraform</strong> — every Linux environment runs the same version-controlled build</li>
+          <li>Set up governance with owner-per-area and Jira-tracked reviews; automated Bash audits now route <strong>200+ stale entries/month</strong> to owners, cutting staleness by <strong>45%</strong></li>
+          <li>Built Python + Bash tools analyzing <strong>5,000+ AI-generated responses</strong>, flagging quality gaps at <strong>98% accuracy</strong></li>
+          <li>Designed root-cause separation process — content gaps vs. prompt-handling failures — reducing debugging time by <strong>30%</strong></li>
+          <li>Evaluated and integrated SaaS automation platforms (Workato, Make, n8n), replacing manual handoffs with automated triggers</li>
+          <li>Reported AI accuracy and adoption monthly via Tableau; improved response precision by <strong>25%</strong></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exp-item reveal">
+      <div class="exp-meta">
+        <div class="exp-date">Aug 2024<br>May 2025</div>
+        <div class="exp-co">Florida Atlantic University</div>
+      </div>
+      <div class="exp-body">
+        <h3 class="exp-role">Systems Analyst</h3>
+        <ul class="exp-ul">
+          <li>Designed layered GCP ingestion system using <strong>Cloud Functions + Terraform</strong> separating collection, processing, and storage</li>
+          <li>Deployed pipeline in Docker on Linux VMs; optimized Bash metadata extraction scripts to eliminate environment-specific failures</li>
+          <li>Built <strong>500+ case edge-case test dataset</strong> giving each release a repeatable, traceable test baseline</li>
+          <li>Fixed low-confidence knowledge articles — raised search success by <strong>18%</strong>, cut outdated entries by <strong>40%</strong>, saved ~15 hrs/week</li>
+          <li>Reduced policy-related escalations by <strong>22%</strong> through cross-team alignment workshops</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exp-item reveal">
+      <div class="exp-meta">
+        <div class="exp-date">Jan 2021<br>Oct 2023</div>
+        <div class="exp-co">Wipro Limited</div>
+      </div>
+      <div class="exp-body">
+        <h3 class="exp-role">Project Engineer</h3>
+        <ul class="exp-ul">
+          <li>Containerized QA framework with <strong>Docker</strong> and extended Terraform configurations for GCP</li>
+          <li>Migrated data processing scripts to Bash on Linux servers, making them portable across environments</li>
+          <li>Reviewed chatbot replies as the human quality check, flagging inaccurate information to protect data integrity</li>
+          <li>Designed workflow logic for early AI tools; created knowledge-base checklist reducing documentation errors by <strong>15%</strong></li>
+          <li>Coordinated sprint planning in Jira and Asana across global teams; built Tableau dashboards for leadership</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</div></section>
+
+<!-- SKILLS -->
+<section id="skills" class="sec"><div class="c">
+  <div class="sec-hd reveal">
+    <div class="sec-label">Expertise</div>
+    <h2 class="sec-title">Skills</h2>
+  </div>
+  <div class="skill-g">
+    <div class="skill-row reveal">
+      <div class="skill-cat">Cloud &amp; Infra</div>
+      <div class="skill-items">
+        <span class="sk hi">Terraform</span><span class="sk hi">Docker</span><span class="sk hi">GCP</span>
+        <span class="sk hi">Microsoft Azure</span><span class="sk hi">Linux</span><span class="sk hi">Bash</span>
+        <span class="sk">Cloud Functions</span><span class="sk">Compute Engine</span>
+        <span class="sk">Azure Data Factory</span><span class="sk">Azure Synapse</span>
+        <span class="sk">Azure App Service</span><span class="sk">Git</span><span class="sk">GitHub</span>
+      </div>
+    </div>
+    <div class="skill-row reveal">
+      <div class="skill-cat">Languages</div>
+      <div class="skill-items">
+        <span class="sk hi">Python</span><span class="sk hi">T-SQL</span><span class="sk hi">Bash</span>
+        <span class="sk">C#</span><span class="sk">ASP.NET Core</span>
+        <span class="sk">JavaScript</span><span class="sk">Pandas</span>
+        <span class="sk">ETL Pipelines</span><span class="sk">Data Validation</span>
+      </div>
+    </div>
+    <div class="skill-row reveal">
+      <div class="skill-cat">Databases</div>
+      <div class="skill-items">
+        <span class="sk hi">Microsoft SQL Server</span><span class="sk hi">Azure SQL</span>
+        <span class="sk">Oracle PL/SQL</span><span class="sk">Entity Framework</span>
+        <span class="sk">Schema Design</span><span class="sk">Query Tuning</span>
+        <span class="sk">Power BI</span><span class="sk">Tableau</span><span class="sk">DAX</span>
+      </div>
+    </div>
+    <div class="skill-row reveal">
+      <div class="skill-cat">AI &amp; Integration</div>
+      <div class="skill-items">
+        <span class="sk hi">AI Quality Evaluation</span><span class="sk hi">Human-in-loop Review</span>
+        <span class="sk hi">Copilot Studio</span><span class="sk">Workato</span>
+        <span class="sk">Make</span><span class="sk">n8n</span><span class="sk">Power Automate</span>
+        <span class="sk">REST APIs</span><span class="sk">SharePoint Online</span>
+      </div>
+    </div>
+    <div class="skill-row reveal">
+      <div class="skill-cat">Delivery</div>
+      <div class="skill-items">
+        <span class="sk hi">SDLC</span><span class="sk hi">Agile</span>
+        <span class="sk">Jira</span><span class="sk">Asana</span>
+        <span class="sk">Code Reviews</span><span class="sk">Technical Docs</span>
+        <span class="sk">Test Planning</span><span class="sk">Knowledge Base Audits</span>
       </div>
     </div>
   </div>
@@ -1775,14 +1755,14 @@ document.querySelectorAll('a[href^="#"]').forEach(function(a){
 // ── Case study panels ──
 document.querySelectorAll('.proj-toggle').forEach(function(btn){
   btn.addEventListener('click',function(){
-    var item  = btn.closest('.proj-item');
+    var item  = btn.closest('.proj-item, .lab');
     var panel = item.querySelector('.proj-panel');
     var label = btn.querySelector('.pt-label');
     var open  = !item.classList.contains('open');
 
     item.classList.toggle('open', open);
     btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-    label.textContent = open ? 'Close case study' : 'Read case study';
+    label.textContent = item.classList.contains('lab') ? 'Case study' : (open ? 'Close case study' : 'Read case study');
 
     // No GSAP, or the visitor asked for less motion: snap it.
     if(!HAS_GSAP || REDUCED){

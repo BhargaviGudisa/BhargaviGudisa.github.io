@@ -15,9 +15,9 @@ loaded from Google Fonts.
 
 ## Sections
 
-Hero → Stats → Engineering projects → About → Experience → Skills → Case studies → Impact → Education → Contact
+Hero → Stats → Engineering projects and case studies → About → Experience → Skills → Impact → Education → Contact
 
-Five browser demos run in their own directories. Copy the public directory contents from the matching project repository when updating each demo. The coffee pipeline links to its public source. Eight expandable case studies cover employer, client and personal work.
+Five browser demos run in their own directories. Copy the public directory contents from the matching project repository when updating each demo. The coffee pipeline links to its public source. Thirteen expandable case studies cover employer, client and personal work.
 
 ## Degrading safely
 

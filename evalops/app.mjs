@@ -16,6 +16,7 @@ function button(label, parent, click) {
   b.onclick = click;
 }
 function edit() {
+  $("#trace").replaceChildren();
   $("#inputs").replaceChildren();
   data.forEach((row, i) => {
     const group = make("fieldset", "", $("#inputs"));
@@ -26,6 +27,7 @@ function edit() {
       input.value = row[j];
       input.oninput = () => {
         row[j] = input.value.trim();
+        $("#trace").replaceChildren();
         $("#output").hidden = true;
       };
     });
@@ -133,7 +135,49 @@ $("#reset").onclick = () => {
 };
 $("#run").onclick = () => {
   render();
-  if (!$("#output").hidden) $("details").open = false;
+  if (!$("#output").hidden) $("#editor").open = false;
 };
 edit();
 render();
+
+$("#upload").onchange = async (event) => {
+  const file = event.target.files[0];
+  if (!file) return;
+  try {
+    if (file.size > 1000000) throw Error("Choose a file under 1 MB");
+    const incoming = JSON.parse(await file.text()).data;
+    run(incoming);
+    data = incoming;
+    log = [];
+    edit();
+    render();
+    event.target.closest("details").open = false;
+  } catch (e) {
+    $("#error").textContent = "Import failed. " + e.message;
+  }
+  event.target.value = "";
+};
+import { benchmark } from "./retrieval.mjs";
+$("#bench").onclick = async () => {
+  const report = await benchmark();
+  data = report.data;
+  log = [];
+  edit();
+  render();
+  const trace = $("#trace");
+  make(
+    "p",
+    "Top 1 recall " +
+      Math.round(report.recall1 * 100) +
+      "% · Top 3 recall " +
+      Math.round(report.recall3 * 100) +
+      "%",
+    trace,
+  );
+  for (const t of report.traces)
+    make(
+      "p",
+      t.question + " → " + t.retrieved.join(", ") + " · expected " + t.expected,
+      trace,
+    );
+};
