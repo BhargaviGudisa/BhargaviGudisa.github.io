@@ -823,21 +823,18 @@ document.documentElement.classList.add('js');
 .row-body>small{line-height:1.6}
 @media(max-width:640px){.lab{grid-template-columns:1fr;gap:8px;padding:23px 0}.row-no{padding:0}}
 /* Project actions */
-#projects .lab-actions{gap:8px;--demo:#006450;--study:#6531aa;--source:#854704}
-[data-theme="dark"] #projects .lab-actions{--demo:#60ebc4;--study:#c5acff;--source:#ffbe72}
-.lab-actions a{--action:var(--demo)}
-.lab-actions button{--action:var(--study)}
-.lab-actions a[href^="https://github.com/"]{--action:var(--source)}
+#projects .lab-actions{gap:8px}
 #projects .lab-actions > :is(a,button){
  display:inline-flex;align-items:center;justify-content:center;gap:6px;
- color:var(--action);background:color-mix(in srgb,var(--action) 10%,transparent);
- border:1px solid color-mix(in srgb,var(--action) 45%,transparent);
+ color:var(--ac);background:var(--bg);border:1px solid #3067f5;
  border-radius:7px;font-size:.75rem;line-height:1.25;letter-spacing:.025em;
  min-height:40px;padding:8px 13px;margin:0;transition:background .16s,color .16s
 }
+#projects .lab-actions > a[href^="./"],
 #projects .lab-actions > :is(a,button):is(:hover,:focus-visible,[aria-expanded="true"]){
- background:var(--action);color:var(--bg);border-color:var(--action)
+ background:#3067f5;color:white
 }
+#projects .lab-actions > a[href^="./"]:hover{background:#2454d1}
 @media(max-width:440px){
  #projects .lab-actions{gap:6px}
  #projects .lab-actions > :is(a,button){font-size:.68rem;padding-inline:7px;letter-spacing:0;gap:4px}
