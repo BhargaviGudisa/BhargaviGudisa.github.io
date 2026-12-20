@@ -13,6 +13,10 @@ step. Two runtime dependencies, both from CDN:
 Fonts are Archivo (display), Space Grotesk (body) and JetBrains Mono (labels and code),
 loaded from Google Fonts.
 
+## Interactive visual
+
+`atlas.js` renders three point projections on canvas. Visitors can select a shape or pause motion. The render loop sleeps when offscreen and honors reduced motion.
+
 ## Sections
 
 Hero → Stats → Engineering projects and case studies → About → Experience → Skills → Impact → Education → Contact
