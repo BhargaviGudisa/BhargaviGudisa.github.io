@@ -80,7 +80,7 @@
 
 /* ─── RESET ─── */
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;background:var(--bg);overflow-x:clip}
+html{scroll-behavior:auto;background:var(--bg);overflow-x:clip}
 body{
   font-family:'Space Grotesk',system-ui,sans-serif;
   background:var(--bg);color:var(--t);
@@ -1920,6 +1920,40 @@ function animNum(el, to){
   }
   requestAnimationFrame(step);
 }
+// Measure actual scroll position, including restored pages and expanded panels.
+(function(){
+  const bar = document.getElementById('prog');
+  const links = [...document.querySelectorAll('.nav-links a, #mnav a')];
+  const sections = [...document.querySelectorAll('section[id]')];
+  let queued = false;
+  function update(){
+    queued = false;
+    const root = document.scrollingElement;
+    const max = root.scrollHeight - root.clientHeight;
+    const y = root.scrollTop;
+    const bottom = max > 0 && y >= max - 1;
+    const progress = bottom ? 1 : max > 0 ? Math.max(0, y / max) : 0;
+    const marker = Math.min(140, root.clientHeight / 3);
+    const current = sections.findLast(section => section.getBoundingClientRect().top <= marker);
+    const hash = bottom ? '#contact' : y <= 1 ? '' : '#' + current?.id;
+    bar.style.transform = 'scaleX(' + progress + ')';
+    for(const link of links){
+      const active = link.hash === hash;
+      link.classList.toggle('on', active);
+      if(active) link.setAttribute('aria-current','location');
+      else link.removeAttribute('aria-current');
+    }
+  }
+  function schedule(){
+    if(!queued){ queued = true; requestAnimationFrame(update); }
+  }
+  for(const event of ['scroll','resize','pageshow','load']){
+    window.addEventListener(event,schedule,{passive:true});
+  }
+  new ResizeObserver(schedule).observe(document.body);
+  update();
+})();
+
 function fillCounters(){
   document.querySelectorAll('[data-to]').forEach(function(el){
     el.textContent=el.dataset.to;
@@ -1948,20 +1982,6 @@ if(HAS_LENIS && !REDUCED){
   gsap.ticker.add(function(t){ lenis.raf(t*1000); });
   gsap.ticker.lagSmoothing(0);
 }
-
-// ── Active nav links ──
-function setActive(id){
-  document.querySelectorAll('.nav-links a').forEach(function(a){
-    a.classList.toggle('on', a.getAttribute('href')==='#'+id);
-  });
-}
-document.querySelectorAll('section[id]').forEach(function(sec){
-  ScrollTrigger.create({
-    trigger:sec, start:'top 55%', end:'bottom 55%',
-    onEnter:function(){setActive(sec.id)},
-    onEnterBack:function(){setActive(sec.id)}
-  });
-});
 
 if(REDUCED){
   // Keep the content, drop the movement.
@@ -2042,12 +2062,6 @@ if(REDUCED){
         animNum(el,parseInt(el.dataset.to));
       });
     }
-  });
-
-  // ── Scroll progress ──
-  gsap.to('#prog',{
-    scaleX:1, ease:'none',
-    scrollTrigger:{trigger:document.body, start:'top top', end:'bottom bottom', scrub:.3}
   });
 
 } // /REDUCED
