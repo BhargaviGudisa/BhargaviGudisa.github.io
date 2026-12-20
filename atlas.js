@@ -61,7 +61,7 @@
     }
     const ease = blend * blend * (3 - 2 * blend);
     const palette = dark
-      ? ["#826afc", "#8d9fff", "#56c8ff", "#5cebe7", "#c1fffb"]
+      ? ["#1744bc", "#2360e8", "#367aff", "#639aff", "#c6ddff"]
       : ["#5236b5", "#4c46c3", "#166fd1", "#007d91", "#006867"];
     const groups = Array.from({ length: 20 }, () => []);
     for (const p of points) {
@@ -155,7 +155,7 @@
       frame = requestAnimationFrame(loop);
   }
   function sync() {
-    toggle.textContent = paused ? "▶" : "Ⅱ";
+    toggle.textContent = paused ? "â–¶" : "â…¡";
     toggle.setAttribute("aria-label", paused ? "Play visual" : "Pause visual");
     if (paused) blend = 1;
     draw();
