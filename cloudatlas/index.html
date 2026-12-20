@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>CloudAtlas · Region planner</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      background: #030916;
+      color: #eef6ff;
+      font: 16px/1.5 system-ui;
+      margin: auto;
+      max-width: 1480px;
+    }
+    header,
+    footer,
+    main {
+      padding: 20px 5%;
+    }
+    header,
+    footer,
+    .bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    header {
+      border-bottom: 1px solid #23334e;
+      font-size: 21px;
+    }
+    a {
+      color: #95c5ff;
+      font-size: 15px;
+    }
+    main {
+      display: grid;
+      grid-template-columns: 1fr minmax(340px, 36%);
+      align-items: center;
+      background: radial-gradient(
+        ellipse at 28% 50%,
+        #113163 0,
+        transparent 51%
+      );
+    }
+    canvas {
+      display: block;
+      width: 100%;
+      touch-action: none;
+      cursor: grab;
+    }
+    form {
+      background: #0a162b;
+      border: 1px solid #263a5b;
+      padding: clamp(18px, 3vw, 40px);
+      border-radius: 18px;
+    }
+    h1 {
+      letter-spacing: -0.05em;
+      font-size: 34px;
+      margin: 6px 0 22px;
+    }
+    small,
+    #status {
+      color: #62eacc;
+      font: 13px monospace;
+    }
+    label {
+      display: block;
+      margin: 16px 0;
+      color: #c2d4ed;
+    }
+    input,
+    select {
+      accent-color: #68e7d0;
+    }
+    select,
+    button {
+      padding: 10px 13px;
+      background: #101f38;
+      color: white;
+      border: 1px solid #35527c;
+      border-radius: 8px;
+      font: inherit;
+      cursor: pointer;
+    }
+    select,
+    input[type="range"] {
+      display: block;
+      width: 100%;
+      margin-top: 6px;
+    }
+    #report div {
+      display: flex;
+      justify-content: space-between;
+      padding: 10px 0;
+      border-top: 1px solid #23334e;
+    }
+    #architecture {
+      font: 14px/1.6 monospace;
+      color: #71e4cc;
+    }
+    footer {
+      color: #9cb1cb;
+      font-size: 13px;
+    }
+    button {
+      font-size: 13px;
+    }
+    #count {
+      float: right;
+    }
+    section {
+      min-width: 0;
+      padding-right: 5%;
+    }
+    @media (max-width: 800px) {
+      main {
+        display: block;
+      }
+      section {
+        padding: 0 0 16px;
+      }
+      canvas {
+        max-height: 48vh;
+        object-fit: contain;
+      }
+      header {
+        font-size: 18px;
+      }
+    }
+  </style>
+  <header>
+    <strong>◉ CloudAtlas</strong
+    ><a href="https://bhargavigudisa.github.io/#projects">Bhargavi Gudisa ↗</a>
+  </header>
+  <main>
+    <section>
+      <div class="bar">
+        <span id="status"></span>
+        <div>
+          <button id="play">Pause</button> <button id="center">Recenter</button>
+        </div>
+      </div>
+      <canvas
+        width="800"
+        height="800"
+        aria-label="Drag to rotate the globe. Change the route using the region selectors."
+      ></canvas
+      ><small>Drag to rotate · Simulated network</small>
+    </section>
+    <form onsubmit="return false;">
+      <small>DISASTER RECOVERY LAB</small>
+      <h1>Plan a failover</h1>
+      <label>Primary region<select id="primary"></select></label
+      ><label>Backup region<select id="backup"></select></label
+      ><label
+        >Instances <output id="count"></output
+        ><input id="units" type="range" min="1" max="100" value="12" /></label
+      ><label
+        ><input id="outage" type="checkbox" /> Simulate primary outage</label
+      >
+      <p id="architecture"></p>
+      <div id="report" aria-live="polite"></div>
+    </form>
+  </main>
+  <footer>
+    Illustrative rates · 730 hours · 20% standby capacity · Network delay
+    estimated from distance. No live pricing or provisioning.<a
+      href="https://github.com/BhargaviGudisa/cloudatlas"
+      >Source & assumptions ↗</a
+    >
+  </footer>
+  <script type="module" src="./bundle.js"></script>
+</html>

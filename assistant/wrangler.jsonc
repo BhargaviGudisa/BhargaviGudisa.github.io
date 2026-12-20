@@ -1,0 +1,11 @@
+{
+ "name":"bhargavi-portfolio-chat",
+ "main":"worker.mjs",
+ "compatibility_date":"2025-09-01",
+ "workers_dev":true,
+ "preview_urls":false,
+ "ratelimits":[
+ {"name":"VISITOR","namespace_id":"61451","simple":{"limit":10,"period":60}},
+ {"name":"TOTAL","namespace_id":"61452","simple":{"limit":30,"period":60}}
+ ]
+}

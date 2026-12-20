@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>DocuMind · Reading room</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: #efede6;
+      color: #233e34;
+      font: 15px/1.55 system-ui;
+    }
+    header,
+    footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 4%;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    header {
+      background: #fffef9;
+      border-bottom: 1px solid #d8d6cd;
+    }
+    strong,
+    h1 {
+      font: normal 32px Georgia;
+      letter-spacing: -1px;
+    }
+    button,
+    label {
+      cursor: pointer;
+      background: #194e3c;
+      color: white;
+      padding: 11px 16px;
+      border: 0;
+      border-radius: 6px;
+      font: inherit;
+      overflow-wrap: anywhere;
+    }
+    button:disabled {
+      opacity: 0.45;
+    }
+    a {
+      color: #285844;
+    }
+    main {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 4%;
+      padding: 3% 4% 0;
+    }
+    article,
+    aside {
+      background: #fffef9;
+      border: 1px solid #dbd9cf;
+      padding: clamp(18px, 3vw, 44px);
+      overflow-wrap: anywhere;
+    }
+    article {
+      margin-bottom: 16px;
+      box-shadow: 0 4px 7px #3f392408;
+    }
+    article p {
+      font: 21px/1.85 Georgia;
+      white-space: pre-wrap;
+      color: #272921;
+    }
+    small,
+    footer {
+      font-size: 13px;
+      color: #566859;
+    }
+    aside {
+      border-radius: 14px;
+      display: flex;
+      flex-direction: column;
+    }
+    aside,
+    #reader {
+      height: 72vh;
+      min-width: 0;
+    }
+    #reader,
+    #answers {
+      overflow: auto;
+    }
+    #answers {
+      flex: 1;
+    }
+    blockquote {
+      border-left: 3px solid #bd8734;
+      margin: 15px 0 5px;
+      padding: 4px 12px;
+      font: 19px/1.5 Georgia;
+    }
+    #answers button {
+      color: #21644a;
+      background: #eef5ed;
+      font-size: 13px;
+      padding: 5px 10px;
+    }
+    form {
+      display: flex;
+      gap: 6px;
+      margin-top: 18px;
+    }
+    input {
+      min-width: 0;
+      flex: 1;
+      font: 16px system-ui;
+      padding: 10px;
+      border: 1px solid #adbdb3;
+      border-radius: 6px;
+    }
+    h1 {
+      margin: 0 0 9px;
+    }
+    #answers p {
+      white-space: pre-wrap;
+    }
+    #files {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      opacity: 0;
+    }
+    label:focus-within {
+      outline: 3px solid orange;
+    }
+    @media (max-width: 760px) {
+      main {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+      aside {
+        order: -1;
+        height: 60vh;
+      }
+      #reader {
+        height: auto;
+      }
+      strong {
+        font-size: 26px;
+      }
+      button,
+      label {
+        font-size: 14px;
+        padding: 9px;
+      }
+      article p {
+        font-size: 18px;
+      }
+    }
+  </style>
+  <header>
+    <strong>◫ DocuMind</strong
+    ><span id="notice" role="status">Sample · Two handbook editions</span>
+    <div>
+      <label
+        >Open PDF or TXT<input
+          id="files"
+          type="file"
+          accept=".pdf,.txt"
+          multiple
+      /></label>
+      <button id="compare">Compare</button>
+    </div>
+  </header>
+  <main>
+    <div id="reader"></div>
+    <aside>
+      <h1>Ask the documents</h1>
+      <small
+        >Keyword search with exact excerpts. Select a citation to find the
+        passage.</small
+      >
+      <div id="answers" aria-live="polite"></div>
+      <form>
+        <input
+          id="query"
+          aria-label="Question"
+          placeholder="When are expenses due?"
+          required
+          maxlength="250"
+        /><button>Ask ↗</button>
+      </form>
+    </aside>
+  </main>
+  <footer>
+    <a href="https://bhargavigudisa.github.io/#projects">← Bhargavi Gudisa</a
+    >Files stay in this tab · Up to two text-based documents<a
+      href="https://github.com/BhargaviGudisa/documind"
+      >Source code ↗</a
+    >
+  </footer>
+  <script type="module" src="./app.mjs"></script>
+</html>

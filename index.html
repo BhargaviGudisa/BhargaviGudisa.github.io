@@ -801,7 +801,21 @@ document.documentElement.classList.add('js');
   ]
 }
 </script>
-</head>
+<link rel="stylesheet" href="./ask.css">
+<style>
+.labs.featured{grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.featured .lab-actions{gap:9px}.featured .proj-link{font-size:.74rem}
+.featured .lab>p{min-height:5em}
+#experiments{margin:5rem 0 2rem;font-size:clamp(1.7rem,4vw,2.6rem);scroll-margin-top:105px}
+.system-path{display:grid;gap:16px;margin:18px 0}.system-path span{border:1px solid var(--bd);padding:8px;text-align:center;position:relative;font:13px monospace;color:var(--act)}.system-path span+span:before{content:"↓";position:absolute;top:-16px;left:50%}
+@media(max-width:1080px){.labs.featured{grid-template-columns:1fr}.featured .lab>p{min-height:0}}
+</style><style>
+#brief{max-width:450px;font-size:.9rem;color:var(--t2);margin-bottom:20px}
+#brief summary{cursor:pointer;color:var(--act);font-weight:600}
+#brief p{margin:10px 0}
+#brief a{color:var(--act)}
+@media(prefers-reduced-motion:no-preference){.lab.open .system-path span{animation:signal 1s ease-out backwards}.lab.open .system-path span:nth-child(2){animation-delay:.3s}.lab.open .system-path span:nth-child(3){animation-delay:.6s}.lab.open .system-path span:nth-child(4){animation-delay:.9s}@keyframes signal{from{background:var(--acb);border-color:var(--ac)}}}
+</style></head>
 <body>
 
 <div id="prog" aria-hidden="true"></div>
@@ -844,7 +858,12 @@ document.documentElement.classList.add('js');
       <a href="#projects" class="btn bp">View projects</a>
       <a href="./Bhargavi-Gudisa-Resume.pdf" class="btn bo" download="Bhargavi-Gudisa-Resume.pdf">Download résumé ↓</a>
     </div>
-    <div class="hero-meta">
+    <details id="brief"><summary>30-second recruiter overview</summary>
+<p><strong>Software &amp; cloud engineering</strong> · USA, Eastern time</p>
+<p>Five years across Wipro, Florida Atlantic University and Lumin Innovations. At Lumin, Bhargavi used Terraform and Docker for GCP ingestion and evaluated over 5,000 AI responses.</p>
+<p>M.S. in Computer and Information Sciences, FAU · Azure Fundamentals (AZ-900)</p>
+<a href="#experience">Experience ↓</a> · <a href="#contact">Contact ↓</a> · <a href="./Bhargavi-Gudisa-Resume.pdf">Résumé ↗</a></details>
+<div class="hero-meta">
       <span>USA · Eastern</span>
       <a href="https://github.com/BhargaviGudisa" target="_blank" rel="noopener">GitHub ↗</a>
       <a href="https://www.linkedin.com/in/bhargavi-gudisa-a2b05021b/" target="_blank" rel="noopener">LinkedIn ↗</a>
@@ -881,7 +900,15 @@ document.documentElement.classList.add('js');
 
 <section id="projects" class="sec"><div class="c">
 <div class="sec-hd"><div class="sec-label">Selected work</div><h2 class="sec-title">Engineering projects</h2>
-<p>Try five browser demos with sample data, or <a class="proj-link" href="#case-studies">see more projects ↓</a></p></div>
+<p>Explore the featured apps, <a class="proj-link" href="#experiments">engineering experiments</a> or <a class="proj-link" href="#case-studies">professional case studies</a>.</p></div>
+<div class="labs featured"><article class="lab"><div class="lab-type">01 / Cloud infrastructure</div><h3>CloudAtlas</h3><p>Rotate a globe, choose two regions and simulate a primary outage to compare routing and cost.</p><small>D3 Geo · TopoJSON · Canvas</small>
+ <div class="lab-actions"><a class="proj-link" href="./cloudatlas/">Try demo ↗</a><button class="proj-toggle" aria-expanded="false" aria-controls="study-cloudatlas"><span class="pt-label">Case study</span><span class="pt-ico" aria-hidden="true">+</span></button><a class="proj-link" href="https://github.com/BhargaviGudisa/cloudatlas">Source code ↗</a></div>
+ <div class="proj-panel" id="study-cloudatlas" hidden><div class="cs"><h4>What changes during a regional outage?</h4><p class="cs-p">Choose a primary and standby region. The planner estimates distance using the haversine formula and models round-trip time as 5 ms plus 0.015 ms per kilometer.</p><div class="system-path"><span>Client</span><span>Geo projection</span><span>Route and capacity model</span><span>Cost estimate</span></div><p class="cs-p">Toggle a primary outage. The alternate region takes the full workload. The model assumes 730 hours and 20% standby capacity. Prices and latency are illustrative. No cloud resources are created.</p></div></div></article><article class="lab"><div class="lab-type">02 / Document intelligence</div><h3>DocuMind</h3><p>Compare two documents, ask questions and jump from a quoted answer to the matching page.</p><small>PDF.js · JavaScript · Local search</small>
+ <div class="lab-actions"><a class="proj-link" href="./documind/">Try demo ↗</a><button class="proj-toggle" aria-expanded="false" aria-controls="study-documind"><span class="pt-label">Case study</span><span class="pt-ico" aria-hidden="true">+</span></button><a class="proj-link" href="https://github.com/BhargaviGudisa/documind">Source code ↗</a></div>
+ <div class="proj-panel" id="study-documind" hidden><div class="cs"><h4>Where did an answer come from?</h4><p class="cs-p">PDF.js extracts text in the browser. A weighted keyword search returns original sentences with page references. Select a citation to highlight its source.</p><div class="system-path"><span>Files</span><span>Local parser</span><span>Sentence search</span><span>Highlighted citations</span></div><p class="cs-p">Compare the sample handbook editions to find the changed receipt threshold. Files stay in memory. Search is extractive and does not interpret scanned images.</p></div></div></article><article class="lab"><div class="lab-type">03 / Workflow automation</div><h3>FlowForge</h3><p>Drag connected nodes, change an approval rule and trace what happens when a review request times out.</p><small>JavaScript · SVG · JSON</small>
+ <div class="lab-actions"><a class="proj-link" href="./flowforge/">Try demo ↗</a><button class="proj-toggle" aria-expanded="false" aria-controls="study-flowforge"><span class="pt-label">Case study</span><span class="pt-ico" aria-hidden="true">+</span></button><a class="proj-link" href="https://github.com/BhargaviGudisa/flowforge">Source code ↗</a></div>
+ <div class="proj-panel" id="study-flowforge" hidden><div class="cs"><h4>Can failed requests be retried without duplicating an order?</h4><p class="cs-p">The workflow validates each order and routes it by amount. The simulator can fail the first review attempt and records each retry in an execution log.</p><div class="system-path"><span>Orders</span><span>Validation</span><span>Amount rule</span><span>Review or approval</span></div><p class="cs-p">Set retries to zero and run the sample. Restore one retry to recover the review queue. Invalid records stay separate. The graph uses fixed connections and no external services.</p></div></div></article></div>
+<h2 class="sec-title" id="experiments">Engineering experiments</h2>
 <div class="labs"><article class="lab"><div class="lab-type"><svg aria-hidden="true" viewBox="0 0 30 30"><path d="M7 21h16a6 6 0 0 0 0-12A9 9 0 0 0 6 12a4.5 4.5 0 0 0 1 9M15 13v13m-4-4 4 4 4-4"/></svg>Cloud cost analysis</div><h3>CloudGuard</h3><p>Estimate compute costs from Google Cloud CPU samples and explore how idle hours affect spend.</p><small>Python · Google Cloud Monitoring · SQLite</small><div class="lab-actions"><a class="proj-link" href="./cloudguard/">Try demo ↗</a><button class="proj-toggle" aria-expanded="false" aria-controls="lab0"><span class="pt-label">Case study</span><span class="pt-ico" aria-hidden="true">+</span></button><a class="proj-link" href="https://github.com/BhargaviGudisa/cloudguard">Source code ↗</a></div><div class="proj-panel" id="lab0" hidden><div class="cs"><h4>Which machines warrant a closer look?</h4><div class="cs-block"><div class="cs-h">Problem</div><p class="cs-p">Low CPU alone can be misleading for short-lived workloads. CloudGuard flags instances below 5% average CPU only after 168 observed hours.</p></div><div class="cs-block"><div class="cs-h">Approach</div><p class="cs-p">The Python importer combines hourly Google Cloud Monitoring samples with supplied rates. Repeated timestamps count once. Missing prices stop the import.</p></div><div class="cs-block"><div class="cs-h">Try it</div><p class="cs-p">The sample flags two instances with $317.90 in estimated spend. Set the slider to 50% to model $158.95 in potential savings. Check memory and workload schedules before resizing.</p></div></div></div></article>
 <article class="lab"><div class="lab-type"><svg aria-hidden="true" viewBox="0 0 30 30"><path d="M2 16h5l3-10 5 20 4-17 3 7h6M4 24h4m14 0h5"/></svg>AI evaluation</div><h3>EvalOps</h3><p>Compare retrieval strategies, inspect source rankings and catch answer regressions.</p><small>Node.js · Information retrieval · SQLite</small><div class="lab-actions"><a class="proj-link" href="./evalops/">Try demo ↗</a><button class="proj-toggle" aria-expanded="false" aria-controls="lab1"><span class="pt-label">Case study</span><span class="pt-ico" aria-hidden="true">+</span></button><a class="proj-link" href="https://github.com/BhargaviGudisa/evalops">Source code ↗</a></div><div class="proj-panel" id="lab1" hidden><div class="cs"><h4>Did retrieval or the answer fail?</h4><div class="cs-block"><div class="cs-h">Problem</div><p class="cs-p">A response can contain the right phrase while pointing readers to the wrong source. The evaluation checks both conditions separately.</p></div><div class="cs-block"><div class="cs-h">Approach</div><p class="cs-p">The benchmark compares a keyword baseline with a ranker that gives uncommon words more weight. Each trace lists the top three passages and the expected source.</p></div><div class="cs-block"><div class="cs-h">Try it</div><p class="cs-p">Run the six synthetic questions. The baseline passes five and the candidate passes six. This small test catches regressions but cannot establish real-world accuracy.</p></div></div></div></article>
 <article class="lab"><div class="lab-type"><svg aria-hidden="true" viewBox="0 0 30 30"><path d="M3 6h8v6H3zM19 18h8v6h-8zM11 9h10v5m-2 7H9v-5m9-5 3 3 3-3"/></svg>Data quality</div><h3>DataFlow Monitor</h3><p>Validate sensor events, quarantine malformed readings and replay corrected batches.</p><small>JavaScript · Node.js · SQLite</small><div class="lab-actions"><a class="proj-link" href="./dataflow-monitor/">Try demo ↗</a><button class="proj-toggle" aria-expanded="false" aria-controls="lab2"><span class="pt-label">Case study</span><span class="pt-ico" aria-hidden="true">+</span></button><a class="proj-link" href="https://github.com/BhargaviGudisa/dataflow-monitor">Source code ↗</a></div><div class="proj-panel" id="lab2" hidden><div class="cs"><h4>Can a corrected event be replayed?</h4><div class="cs-block"><div class="cs-h">Problem</div><p class="cs-p">A bad temperature reading should never prevent a later valid reading from entering the pipeline.</p></div><div class="cs-block"><div class="cs-h">Approach</div><p class="cs-p">The validator tracks accepted event IDs and the latest timestamp per sensor. It reports duplicates, late events and invalid readings separately.</p></div><div class="cs-block"><div class="cs-h">Try it</div><p class="cs-p">Two of five sample events pass. Edit e104 from 401 to 21 and run the batch again. Three events now pass and the other failures remain visible.</p></div></div></div></article>
@@ -2026,5 +2053,5 @@ if(REDUCED){
 } // /HAS_GSAP
 </script>
 <script src="./atlas.js"></script>
-</body>
+<script src="./ask.js"></script></body>
 </html>

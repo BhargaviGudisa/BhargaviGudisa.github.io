@@ -21,3 +21,7 @@ profile-source.png
 
 # Scratch: content for the separate GitHub profile repo, not part of the site
 github-profile-README.md
+
+.wrangler/
+.dev.vars*
+.env*

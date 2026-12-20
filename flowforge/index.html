@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>FlowForge · Routing studio</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: #181720;
+      color: #faf8ff;
+      font: 15px/1.5 system-ui;
+    }
+    header,
+    nav,
+    footer {
+      display: flex;
+      gap: 14px;
+      align-items: center;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      padding: 16px 3%;
+      border-bottom: 1px solid #403a50;
+    }
+    strong {
+      font-size: 23px;
+      letter-spacing: -1px;
+    }
+    button {
+      cursor: pointer;
+      background: #353045;
+      padding: 10px 15px;
+      border: 0;
+      border-radius: 7px;
+      color: inherit;
+      font: inherit;
+    }
+    #run {
+      background: #c3f783;
+      color: #142406;
+      font-weight: 700;
+    }
+    a {
+      color: #c8b5ff;
+    }
+    main {
+      display: grid;
+      grid-template-columns: 1fr 320px;
+    }
+    section {
+      min-width: 0;
+    }
+    aside {
+      background: #211f2d;
+      padding: 23px;
+      border-left: 1px solid #403a50;
+    }
+    label {
+      display: block;
+      margin: 14px 0;
+    }
+    textarea,
+    input[type="number"] {
+      display: block;
+      width: 100%;
+      background: #14131d;
+      color: #ded5ff;
+      border: 1px solid #564e69;
+      border-radius: 7px;
+      padding: 10px;
+      font: 15px/1.55 monospace;
+    }
+    textarea {
+      resize: vertical;
+    }
+    #viewport {
+      overflow: auto;
+      background: radial-gradient(#393648 1px, transparent 1px) 0 0/17px 17px;
+    }
+    #board {
+      height: 440px;
+      width: 860px;
+      position: relative;
+      margin: auto;
+    }
+    svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+    path {
+      stroke: #ae91ff;
+      stroke-width: 2.5;
+      fill: none;
+      stroke-dasharray: 7 4;
+    }
+    .running path {
+      animation: pulse 0.5s linear 3;
+    }
+    @keyframes pulse {
+      to {
+        stroke-dashoffset: -44;
+      }
+    }
+    .node {
+      display: block;
+      position: absolute;
+      text-align: left;
+      width: 164px;
+      height: 94px;
+      border: 1px solid #8871bc;
+      background: #272436;
+      box-shadow: 0 6px 20px #0005;
+      cursor: grab;
+      touch-action: none;
+    }
+    .node span {
+      display: block;
+      font: 12px monospace;
+      color: #c8b5ff;
+      margin-bottom: 8px;
+    }
+    .node:nth-of-type(n + 4) {
+      border-color: #86b462;
+    }
+    .node:focus-visible {
+      outline: 3px solid white;
+    }
+    small,
+    nav,
+    footer {
+      color: #c4bfd4;
+      font-size: 13px;
+    }
+    h2 {
+      font-size: 18px;
+      margin: 0 0 12px;
+    }
+    #log {
+      padding: 20px 4%;
+      border-top: 1px solid #49425d;
+    }
+    pre {
+      font: 14px/1.8 monospace;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      color: #c3f783;
+      max-height: 200px;
+      overflow: auto;
+    }
+    header span {
+      color: #cec4eb;
+    }
+    details {
+      margin: 14px 0;
+    }
+    summary {
+      cursor: pointer;
+    }
+    @media (max-width: 920px) {
+      main {
+        display: block;
+      }
+      #viewport {
+        max-height: 360px;
+      }
+      header span {
+        display: none;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .running path {
+        animation: none;
+      }
+    }
+  </style>
+  <header>
+    <strong>⌘ FlowForge</strong><span>Purchase orders / Approval workflow</span>
+    <div>
+      <button id="reset">Reset</button> <button id="run">▶ Run flow</button>
+    </div>
+  </header>
+  <main>
+    <section>
+      <nav>
+        Drag nodes or use arrow keys · Scroll to explore<button id="save">
+          Export run ↓
+        </button>
+      </nav>
+      <div id="viewport">
+        <div id="board"><svg aria-hidden="true"></svg></div>
+      </div>
+      <div id="log">
+        <h2>Execution log</h2>
+        <pre id="trace" aria-live="polite"></pre>
+        <details>
+          <summary>Output records</summary>
+          <pre id="output"></pre>
+        </details>
+      </div>
+    </section>
+    <aside>
+      <h2>Routing rules</h2>
+      <label
+        >Review amounts at or above ($)<input
+          id="limit"
+          type="number"
+          value="500"
+          required /></label
+      ><label
+        >Retry limit<input
+          id="retry"
+          type="number"
+          min="0"
+          max="4"
+          value="1"
+          required
+      /></label>
+      <label
+        ><input type="checkbox" id="timeout" checked /> Simulate review
+        timeout</label
+      ><label
+        >Orders · JSON<textarea id="input" rows="10" spellcheck="false">
+[
+ {"id":"A1","amount":170},
+ {"id":"A2","amount":920},
+ {"id":"A3","amount":500},
+ {"id":"A4","amount":-2}
+]</textarea>
+      </label>
+      <small
+        >Local simulation. No orders or requests are sent. Moving a node changes
+        its position. Edit rules to change routing.</small
+      >
+    </aside>
+  </main>
+  <footer>
+    <a href="https://bhargavigudisa.github.io/#projects">← Portfolio</a
+    ><a href="https://github.com/BhargaviGudisa/flowforge">Source code ↗</a>
+  </footer>
+  <script type="module" src="./app.mjs"></script>
+</html>

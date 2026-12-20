@@ -74,3 +74,9 @@ Settings → Pages → Branch. Live at https://bhargavigudisa.github.io
 
 `github-profile-README.md` is scratch content for the separate GitHub *profile* repo
 (`BhargaviGudisa/BhargaviGudisa`). It is gitignored and not part of this site.
+
+## Ask Bhargavi AI
+
+The portfolio calls a separate Worker at /ask. From assistant/ run `node --test worker.test.mjs` and `npx wrangler deploy`. Set GROQ_API_KEY as a Worker secret in Cloudflare. Never save the value in this repository. GROQ_MODEL optionally overrides the default model. Without a secret, curated portfolio responses remain available. Only the last question and current question are submitted. Per-location rate limits reduce abuse but do not enforce a global spending cap.
+
+CloudAtlas, DocuMind and FlowForge each have their own source repositories. This site hosts the browser builds and dependency notices.
