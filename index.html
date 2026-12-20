@@ -727,6 +727,7 @@ html.js .hero-ctas,html.js .hero-meta{will-change:opacity,transform}
 }
 #btt.show{opacity:1;pointer-events:all}
 #btt:hover{opacity:.8}
+#projects{scroll-margin-top:64px}.labs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:42px 30px}.labs img{width:100%;border:1px solid var(--bd);border-radius:10px;display:block;aspect-ratio:1.65;object-fit:cover;object-position:top;transition:transform .2s}.labs a:hover img{transform:translateY(-3px)}.labs h3{font-size:1.52rem;letter-spacing:-.04em;margin:17px 0 6px}.labs p{color:var(--t2);line-height:1.6;margin-bottom:12px}.labs .proj-link{margin-right:18px}.labs small{display:block;color:var(--t2);margin-bottom:14px}.labs article{min-width:0}@media(max-width:720px){.labs{grid-template-columns:1fr}}
 </style>
 
 <script>
@@ -810,10 +811,10 @@ document.documentElement.classList.add('js');
     <h1 class="hero-name" id="hero-name">Bhargavi<br>Gudisa</h1>
     <div class="hero-role"><span>Software Engineer — Cloud Infrastructure &amp; AI Quality</span></div>
     <p class="hero-desc">
-      Building <strong>scalable cloud infrastructure</strong> and AI quality systems. 5 years working across GCP, Azure, and hybrid environments with Terraform, Docker, and Python.
+      I build cloud infrastructure with <strong>Terraform and Docker</strong> and use Python to test AI responses. Five years of experience across GCP, Azure and hybrid environments.
     </p>
     <div class="hero-ctas">
-      <a href="#contact" class="btn bp">Get in touch</a>
+      <a href="#projects" class="btn bp">View projects</a>
       <a href="./Bhargavi-Gudisa-Resume.pdf" class="btn bo" download="Bhargavi-Gudisa-Resume.pdf">Download résumé ↓</a>
     </div>
     <div class="hero-meta">
@@ -832,7 +833,7 @@ document.documentElement.classList.add('js');
              loading="eager" fetchpriority="high" decoding="async">
       </picture>
     </div>
-    <div class="ph-cap"><span>Systems Engineer</span><span>Eastern Time</span></div>
+    <div class="ph-cap"><span>Software Engineer</span><span>Eastern Time</span></div>
   </div>
 </div></div></section>
 
@@ -856,6 +857,15 @@ document.documentElement.classList.add('js');
   </div>
 </div></div></div>
 
+<section id="projects" class="sec"><div class="c">
+<div class="sec-hd"><div class="sec-label">Selected work</div><h2 class="sec-title">Engineering projects</h2>
+<p>Try five browser demos with sample data, or <a class="proj-link" href="#case-studies">read the case studies ↓</a></p></div>
+<div class="labs"><article><a href="./cloudguard/"><img src="./cloudguard/preview.webp" loading="lazy" alt="CloudGuard sample report"></a><h3>CloudGuard</h3><p>Estimate monthly compute spend and identify idle instances from usage samples.</p><small>JavaScript · Node.js · SQLite</small><a class="proj-link" href="./cloudguard/">Try demo ↗</a><a class="proj-link" href="https://github.com/BhargaviGudisa/cloudguard">Source code ↗</a></article>
+<article><a href="./evalops/"><img src="./evalops/preview.webp" loading="lazy" alt="EvalOps sample report"></a><h3>EvalOps</h3><p>Compare two answer versions against reference phrases and required source IDs.</p><small>JavaScript · Node.js · SQLite</small><a class="proj-link" href="./evalops/">Try demo ↗</a><a class="proj-link" href="https://github.com/BhargaviGudisa/evalops">Source code ↗</a></article>
+<article><a href="./dataflow-monitor/"><img src="./dataflow-monitor/preview.webp" loading="lazy" alt="DataFlow Monitor sample report"></a><h3>DataFlow Monitor</h3><p>Validate sensor events, quarantine malformed readings and replay corrected batches.</p><small>JavaScript · Node.js · SQLite</small><a class="proj-link" href="./dataflow-monitor/">Try demo ↗</a><a class="proj-link" href="https://github.com/BhargaviGudisa/dataflow-monitor">Source code ↗</a></article>
+<article><a href="./permitflow/"><img src="./permitflow/preview.webp" loading="lazy" alt="PermitFlow sample report"></a><h3>PermitFlow</h3><p>Assign permit requests, enforce review steps and trace each decision in an audit log.</p><small>JavaScript · Node.js · SQLite</small><a class="proj-link" href="./permitflow/">Try demo ↗</a><a class="proj-link" href="https://github.com/BhargaviGudisa/permitflow">Source code ↗</a></article>
+<article><a href="./knowledgeops/"><img src="./knowledgeops/preview.webp" loading="lazy" alt="KnowledgeOps sample report"></a><h3>KnowledgeOps</h3><p>Route overdue documentation to owners and flag duplicate articles for review.</p><small>JavaScript · Node.js · SQLite</small><a class="proj-link" href="./knowledgeops/">Try demo ↗</a><a class="proj-link" href="https://github.com/BhargaviGudisa/knowledgeops">Source code ↗</a></article>
+<article><a href="#case-studies"><img src="./coffee.webp" alt="Coffee pipeline validation and rejection paths" loading="lazy"></a><h3>Coffee Quality Pipeline</h3><p>Trace coffee reviews from raw data to Azure SQL and inspect why records fail validation.</p><small>Python · pandas · Azure SQL</small><a class="proj-link" href="https://github.com/BhargaviGudisa/coffee-quality-pipeline">Source code ↗</a></article></div></div></section>
 <!-- ABOUT -->
 <section id="about" class="sec"><div class="c">
   <div class="sec-hd reveal">
@@ -1001,10 +1011,10 @@ document.documentElement.classList.add('js');
 </div></section>
 
 <!-- PROJECTS -->
-<section id="projects" class="sec"><div class="c">
+<section id="case-studies" class="sec"><div class="c">
   <div class="sec-hd reveal">
-    <div class="sec-label">Selected work</div>
-    <h2 class="sec-title">Projects</h2>
+    <div class="sec-label">Professional and data projects</div>
+    <h2 class="sec-title">Case studies</h2>
   </div>
   <div class="proj-list">
 
@@ -1301,9 +1311,7 @@ OWNERS=<span class="st">"config/area-owners.tsv"</span>
           <span class="tag">Azure SQL</span><span class="tag">Power BI</span><span class="tag">GitHub</span>
         </div>
         <div class="proj-links">
-          <!-- TODO: publish the repo, then swap this line for the link below.
-               <a class="proj-link" href="https://github.com/BhargaviGudisa/coffee-quality-pipeline" target="_blank" rel="noopener">Source ↗</a> -->
-          <span class="proj-private">Repository being prepared for publication</span>
+          <a class="proj-link" href="https://github.com/BhargaviGudisa/coffee-quality-pipeline" target="_blank" rel="noopener">Source ↗</a>
         </div>
         <button class="proj-toggle" aria-expanded="false" aria-controls="cs5">
           <span class="pt-label">Read case study</span><span class="pt-ico">+</span>
@@ -1395,75 +1403,6 @@ OWNERS=<span class="st">"config/area-owners.tsv"</span>
       <div class="proj-num">06/</div>
       <div class="proj-body">
         <div class="proj-top">
-          <h3 class="proj-title">Permit Request Tracker</h3>
-          <div class="proj-client">Portfolio Project</div>
-        </div>
-        <p class="proj-desc">C# ASP.NET Core MVC web app for logging, assigning, and closing permit requests. Normalized SQL Server schema with T-SQL migration for legacy CSV data, before/after execution plans for index design, deployed to Azure App Service.</p>
-        <div class="proj-tags">
-          <span class="tag">C#</span><span class="tag">ASP.NET Core</span>
-          <span class="tag">SQL Server</span><span class="tag">Entity Framework</span><span class="tag">Azure</span>
-        </div>
-        <div class="proj-links">
-          <!-- TODO: publish the repo, then swap this line for the link below.
-               <a class="proj-link" href="https://github.com/BhargaviGudisa/permit-request-tracker" target="_blank" rel="noopener">Source ↗</a> -->
-          <span class="proj-private">Repository being prepared for publication</span>
-        </div>
-        <button class="proj-toggle" aria-expanded="false" aria-controls="cs6">
-          <span class="pt-label">Read case study</span><span class="pt-ico">+</span>
-        </button>
-        <div class="proj-panel" id="cs6" hidden>
-          <div class="cs">
-            <div class="cs-block">
-              <div class="cs-h">Problem</div>
-              <p class="cs-p">Permit requests lived in flat CSV exports. Status was free text, so the same state was spelled three ways; assignment was a name typed into a cell; and there was no referential integrity, no audit trail, and no safe way for two people to work at once.</p>
-            </div>
-            <div class="cs-block">
-              <div class="cs-h">Approach</div>
-              <ul class="cs-ul">
-                <li>Designed a <strong>normalized schema</strong> with permit type and assignee as real lookups rather than repeated strings, modelled through Entity Framework Core.</li>
-                <li>Wrote a <strong>T-SQL conversion script</strong> that migrates the legacy CSV, coercing dates safely and refusing rows that cannot be parsed instead of inserting nulls.</li>
-                <li>Chose indexes from <strong>before-and-after execution plans</strong> rather than guessing &mdash; the covering index follows what the queue screen actually queries.</li>
-                <li>Validated on both client and server, and deployed to Azure App Service.</li>
-              </ul>
-            </div>
-            <div class="cs-block">
-              <div class="cs-h">Migration &amp; index design</div>
-              <div class="art">
-                <div class="art-bar"><span class="art-dot" style="background:#FF5F57"></span><span class="art-dot" style="background:#FEBC2E"></span><span class="art-dot" style="background:#28C840"></span><span class="art-name">migrate_legacy.sql</span></div>
-                <pre><code><span class="cm">-- Legacy CSV -&gt; normalized schema</span>
-<span class="kw">INSERT INTO</span> PermitRequest (RequestRef, PermitTypeId, Status, SubmittedUtc, AssignedToId)
-<span class="kw">SELECT</span>    s.request_ref,
-          pt.PermitTypeId,                   <span class="cm">-- lookup, not free text</span>
-          <span class="fn">COALESCE</span>(<span class="fn">NULLIF</span>(<span class="fn">LTRIM</span>(<span class="fn">RTRIM</span>(s.status)), <span class="st">''</span>), <span class="st">'Open'</span>),
-          <span class="fn">TRY_CONVERT</span>(datetime2, s.submitted_at, <span class="nu">126</span>),
-          u.UserId
-<span class="kw">FROM</span>      staging.LegacyPermitCsv <span class="kw">AS</span> s
-<span class="kw">JOIN</span>      PermitType              <span class="kw">AS</span> pt <span class="kw">ON</span> pt.Code  = s.permit_type_code
-<span class="kw">LEFT JOIN</span> AppUser                 <span class="kw">AS</span> u  <span class="kw">ON</span> u.Email = s.assigned_email
-<span class="cm">-- refuse unparseable dates rather than silently inserting NULL</span>
-<span class="kw">WHERE</span>     <span class="fn">TRY_CONVERT</span>(datetime2, s.submitted_at, <span class="nu">126</span>) <span class="kw">IS NOT NULL</span>;
-
-<span class="cm">-- The queue screen filters on status + date, then joins the assignee.</span>
-<span class="cm">-- The plan showed that join driving the cost, so cover all three.</span>
-<span class="kw">CREATE NONCLUSTERED INDEX</span> IX_PermitRequest_Status_Submitted
-    <span class="kw">ON</span> PermitRequest (Status, SubmittedUtc <span class="kw">DESC</span>)
-    <span class="kw">INCLUDE</span> (RequestRef, AssignedToId);</code></pre>
-              </div>
-            </div>
-            <div class="cs-block">
-              <div class="cs-h">Outcome</div>
-              <p class="cs-p">Staff log, assign and close requests against a schema that <strong>enforces its own integrity</strong>, with legacy records migrated rather than abandoned. Index choices are backed by execution plans captured before and after, so the tuning is evidence rather than intuition.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-
-    <div class="proj-item reveal">
-      <div class="proj-num">07/</div>
-      <div class="proj-body">
-        <div class="proj-top">
           <h3 class="proj-title">Review Sentiment &amp; Competitor Radar</h3>
           <div class="proj-client">Personal &middot; Live demo</div>
         </div>
@@ -1537,7 +1476,7 @@ ASPECTS = {
     </div>
 
     <div class="proj-item reveal">
-      <div class="proj-num">08/</div>
+      <div class="proj-num">07/</div>
       <div class="proj-body">
         <div class="proj-top">
           <h3 class="proj-title">Telco Customer Churn Analysis</h3>
@@ -1579,7 +1518,7 @@ ASPECTS = {
     </div>
 
     <div class="proj-item reveal">
-      <div class="proj-num">09/</div>
+      <div class="proj-num">08/</div>
       <div class="proj-body">
         <div class="proj-top">
           <h3 class="proj-title">Sales &amp; Revenue Performance</h3>

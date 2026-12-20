@@ -4,7 +4,7 @@ Portfolio site for Bhargavi Gudisa, Software Engineer (Cloud Infrastructure & AI
 
 ## Stack
 
-Single-file static site — `index.html` contains the markup, styles and script. No build
+Static homepage — `index.html` contains the markup, styles and script. No build
 step. Two runtime dependencies, both from CDN:
 
 - **GSAP 3.12.5** + ScrollTrigger — entrance animations, scroll reveals, case-study expansion
@@ -15,19 +15,9 @@ loaded from Google Fonts.
 
 ## Sections
 
-Hero → Stats → About → Experience → Skills → Projects → Impact → Education → Contact
+Hero → Stats → Engineering projects → About → Experience → Skills → Case studies → Impact → Education → Contact
 
-Each of the seven projects expands into a case study with Problem / Approach / Outcome.
-Two carry inline SVG architecture diagrams; all seven carry a code or terminal artifact
-(Terraform, Python, Bash, T-SQL).
-
-Every project card states where its source lives. Work done at an employer or for a
-client is marked as not public; `07 Review Sentiment & Competitor Radar` links to its
-repository and live Streamlit demo.
-
-Projects 05 and 06 are personal work whose repositories are not published yet. Each card
-carries a commented-out `<a class="proj-link">` with the intended URL — publish the repo,
-then swap the "being prepared" span for that link.
+Five browser demos run in their own directories. Copy the public directory contents from the matching project repository when updating each demo. The coffee pipeline links to its public source. Eight expandable case studies cover employer, client and personal work.
 
 ## Degrading safely
 
