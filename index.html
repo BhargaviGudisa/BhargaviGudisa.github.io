@@ -300,6 +300,7 @@ h1,h2,h3,h4{font-family:'Archivo',sans-serif;line-height:1.1;text-wrap:balance}
 }
 
 /* ─── PROJECTS ─── */
+#case-studies .sec-hd{margin-bottom:1.25rem}
 .proj-list{display:flex;flex-direction:column}
 .proj-item{
   border-top:1px solid var(--bd);
@@ -824,10 +825,12 @@ document.documentElement.classList.add('js');
 <nav id="nav"><div class="c"><div class="nav-i">
   <div class="logo" id="logo" role="button" tabindex="0">BG<span>.</span></div>
   <ul class="nav-links">
-    <li><a href="#about">About</a></li>
+    <li><a href="#projects">Projects</a></li>
+  <li><a href="#case-studies">Work</a></li>
+  <li><a href="#about">About</a></li>
     <li><a href="#experience">Experience</a></li>
     <li><a href="#skills">Skills</a></li>
-    <li><a href="#projects">Work</a></li>
+    
     <li><a href="#impact">Impact</a></li>
     <li><a href="#contact">Contact</a></li>
   </ul>
@@ -837,10 +840,12 @@ document.documentElement.classList.add('js');
   </div>
 </div></div></nav>
 <div id="mnav"><ul>
+  <li><a href="#projects">Projects</a></li>
+  <li><a href="#case-studies">Work</a></li>
   <li><a href="#about">About</a></li>
   <li><a href="#experience">Experience</a></li>
   <li><a href="#skills">Skills</a></li>
-  <li><a href="#projects">Work</a></li>
+  
   <li><a href="#impact">Impact</a></li>
   <li><a href="#contact">Contact</a></li>
 </ul></div>
@@ -996,13 +1001,13 @@ document.documentElement.classList.add('js');
         </div></article></div></div></section>
 <!-- PROJECTS -->
 <section id="case-studies" class="sec"><div class="c">
-  <div class="sec-hd reveal">
+  <div class="sec-hd">
     <div class="sec-label">Professional and data projects</div>
     <h2 class="sec-title">More projects</h2>
   </div>
   <div class="proj-list">
 
-    <div class="proj-item reveal">
+    <div class="proj-item">
       <div class="proj-num">01/</div>
       <div class="proj-body">
         <div class="proj-top">
@@ -1090,7 +1095,7 @@ configuration &mdash; the same plan runs in every environment.</span></code></pr
       </div>
     </div>
 
-    <div class="proj-item reveal">
+    <div class="proj-item">
       <div class="proj-num">02/</div>
       <div class="proj-body">
         <div class="proj-top">
@@ -1156,7 +1161,7 @@ configuration &mdash; the same plan runs in every environment.</span></code></pr
       </div>
     </div>
 
-    <div class="proj-item reveal">
+    <div class="proj-item">
       <div class="proj-num">03/</div>
       <div class="proj-body">
         <div class="proj-top">
@@ -1224,7 +1229,7 @@ OWNERS=<span class="st">"config/area-owners.tsv"</span>
       </div>
     </div>
 
-    <div class="proj-item reveal">
+    <div class="proj-item">
       <div class="proj-num">04/</div>
       <div class="proj-body">
         <div class="proj-top">
@@ -1282,7 +1287,7 @@ OWNERS=<span class="st">"config/area-owners.tsv"</span>
       </div>
     </div>
 
-    <div class="proj-item reveal">
+    <div class="proj-item">
       <div class="proj-num">05/</div>
       <div class="proj-body">
         <div class="proj-top">
@@ -1358,7 +1363,7 @@ ASPECTS = {
       </div>
     </div>
 
-    <div class="proj-item reveal">
+    <div class="proj-item">
       <div class="proj-num">06/</div>
       <div class="proj-body">
         <div class="proj-top">
@@ -1400,7 +1405,7 @@ ASPECTS = {
       </div>
     </div>
 
-    <div class="proj-item reveal">
+    <div class="proj-item">
       <div class="proj-num">07/</div>
       <div class="proj-body">
         <div class="proj-top">
@@ -2011,14 +2016,6 @@ if(REDUCED){
         }
       }
     );
-  });
-
-  // ── Project card stagger ──
-  gsap.from('.proj-item',{
-    opacity:0, y:8,
-    duration:0.3, stagger:0.04,
-    ease:'power1.out',
-    scrollTrigger:{trigger:'.proj-list', start:'top 85%'}
   });
 
   // ── Counters ──
