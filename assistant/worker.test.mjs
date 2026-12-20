@@ -44,3 +44,15 @@ test("model reply and graceful upstream failure", async (t) => {
   );
   assert.equal((await (await ask("Education", opts)).json()).mode, "guide");
 });
+
+test("small talk stays short and mixed questions keep their topic", async () => {
+  for (const q of ["Hi", "HELLO!", "Hey there 👋", "Thanks", "bye"]) {
+    const msg = await (await ask(q)).json();
+    assert.equal(msg.mode, "chat");
+    assert.ok(msg.answer.length < 65);
+  }
+  assert.equal(
+    (await (await ask("Hi, what is CloudAtlas?")).json()).section,
+    "projects",
+  );
+});

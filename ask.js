@@ -81,7 +81,7 @@
       if (!response.ok) throw Error(String(response.status));
       const { answer, mode, section } = await response.json();
       if (active !== task) return;
-      previous = question;
+      if (mode !== "chat") previous = question;
       pending.textContent = answer;
       const source = document.createElement("small");
       source.textContent = mode === "ai" ? "AI · Groq  " : "Portfolio guide  ";
@@ -94,7 +94,7 @@
         link.onclick = () => box.close();
         source.append(link);
       }
-      pending.append(source);
+      if (mode !== "chat") pending.append(source);
     } catch (error) {
       pending.textContent =
         error.message === "429"
